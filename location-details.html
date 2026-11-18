@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Location Details — NaijaHomes</title>
+  <meta name="description" content="Browse sample property listings and synthetic listed prices by Nigerian location.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nigerian Location Sample Listings — NaijaHomes">
+  <meta property="og:description"
+    content="Explore location data derived from synthetic sample listings, not market averages.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <!-- Not-found: shown only when params do not resolve -->
+    <section class="section" id="notFound" hidden>
+      <div class="container">
+        <div class="not-found">
+          <h1>Location not found</h1>
+          <p id="notFoundText" style="color:#77818A">We could not find that location.</p>
+          <p style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a
+              class="btn btn-primary" href="explore.html">Back to Explore</a><a class="btn btn-ghost"
+              href="rent.html">Browse all rentals</a></p>
+          <div style="margin-top:20px;text-align:left">
+            <h3 style="margin:0 0 8px">Try a sample location</h3>
+            <p style="font-size:13px;color:#77818A;margin:0 0 10px">All locations are sample data. Try:</p>
+            <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="chip"
+                href="location-details.html?state=Lagos">Lagos (state)</a><a class="chip"
+                href="location-details.html?neighbourhood=Ikoyi&state=Lagos">Ikoyi</a><a class="chip"
+                href="location-details.html?state=Abia">Abia (no listings yet)</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="detailMain" hidden>
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <nav class="breadcrumb" id="crumbs" aria-label="Breadcrumb"></nav>
+          <p class="sample-note" style="margin-top:10px"><strong>SAMPLE DATA:</strong> Counts and prices are from the
+            sample listings on this site, not market averages. No claims about crime, security, electricity reliability,
+            internet quality or average market prices are published.</p>
+          <div style="margin-top:16px"><span class="eyebrow" id="locLevel"></span>
+            <h1 style="font-size:36px;margin:8px 0" id="locTitle"></h1>
+            <p style="color:#77818A;margin:0" id="locTagline"></p>
+            <p style="font-size:16px;margin-top:12px" id="locDesc"></p>
+          </div>
+          <div class="hierarchy-box" id="hierarchyBox" style="margin-top:16px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" id="locActions"></div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <h2>Sample price overview</h2>
+          <p style="font-size:13px;color:#77818A;margin:4px 0 12px">Based on listed prices in the sample data. Rent and
+            sale are kept separate. This is NOT a market average.</p>
+          <div class="price-overview" id="priceOverview"></div>
+          <p style="font-size:13px;color:#77818A;margin-top:10px" id="priceNote"></p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <h2>Property categories</h2>
+          <div style="overflow-x:auto;margin-top:12px">
+            <table class="cat-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Listings</th>
+                </tr>
+              </thead>
+              <tbody id="catBody"></tbody>
+            </table>
+          </div>
+          <p style="font-size:13px;color:#77818A;margin-top:10px" id="catNote"></p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <h2>Neighbourhood information</h2>
+          <p style="font-size:13px;color:#77818A;margin:4px 0 12px" id="neighIntro"></p>
+          <div class="neigh-grid" id="neighGrid" style="margin-top:8px"></div>
+          <div class="no-claim-box" style="margin-top:14px"><strong>What we do not claim:</strong> This page does not
+            publish crime, security, electricity reliability, internet quality or average market-price statistics for
+            any neighbourhood. For those, check with the agent, local authorities and utility providers, and verify in
+            person.</div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <h2>Map — location preview</h2>
+          <div class="map-placeholder"
+            style="background:#EEF1F3;border:1px dashed #9FB0BA;border-radius:12px;padding:16px;margin-top:12px">
+            <h3 style="margin:0 0 6px">Interactive map not activated</h3>
+            <p style="font-size:13px;color:#3A434B;margin:0">No interactive map provider is configured. See
+              <code>js/config/map.js</code> for activation steps. Below is a Google Maps embed preview using real
+              coordinates where available, plus an "Open in Google Maps" link.</p>
+            <ol id="mapSteps" style="font-size:13px;color:#3A434B;margin:8px 0 0;padding-left:18px"></ol>
+          </div>
+          <div class="map-embed"
+            style="margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#DDE6E8;height:280px">
+            <iframe id="mapEmbed" loading="lazy" title="Map preview for this location"
+              style="width:100%;height:100%;border:0"></iframe></div>
+          <p style="font-size:13px;color:#77818A;margin-top:8px" id="mapNote"></p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <h2 id="listingsTitle">Available properties</h2>
+          <div class="pill-tabs" id="areaTabs" style="margin-top:12px"></div>
+          <div class="cards" id="locListings" style="margin-top:16px"></div>
+          <div id="locEmpty" class="empty" style="display:none">
+            <h3>No listings in this area yet</h3>
+            <p>This location has no listings in the sample data. Try another neighbourhood or browse all rentals.</p><a
+              class="btn btn-primary" href="rent.html">Browse all rentals</a><a class="btn btn-ghost"
+              href="explore.html" style="margin-left:8px">Back to Explore</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2>Nearby locations</h2>
+          <p style="font-size:13px;color:#77818A;margin:4px 0 12px" id="nearbyNote"></p>
+          <div class="neigh-grid" id="nearbyGrid" style="margin-top:8px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/location-details.js"></script>
+</body>
+
+</html>

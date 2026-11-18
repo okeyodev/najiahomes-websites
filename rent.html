@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Property Listings in Nigeria — NaijaHomes Demo</title>
+  <meta name="description"
+    content="Explore synthetic Nigerian rental and sale examples by state, LGA, neighbourhood, property type, budget and bedrooms. Listings and prices are sample data.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sample Property Listings Across Nigeria — NaijaHomes">
+  <meta property="og:description"
+    content="Search and compare synthetic property records. This site contains no live inventory.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section rent-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span
+            aria-hidden="true">›</span><span aria-current="page">Listings</span></nav>
+        <h1>Property listings across Nigeria</h1>
+        <p class="lead">Search and filter synthetic rental and sale examples by state, LGA, neighbourhood, type,
+          bedrooms and budget. All filters work together; no listing is live or verified.</p>
+        <!-- <p class="sample-note"><strong>SYNTHETIC SAMPLE DATA:</strong> All <span id="rentSampleCount">—</span> records
+          on this page are demonstration listings
+          only, not real properties. Prices are in NGN. Currency conversions use demonstration rates only.</p> -->
+        <form id="topSearch" class="rent-search-bar" action="rent.html" method="get">
+          <div class="search-field"><label for="top-q">Search</label><input id="top-q" name="q"
+              placeholder="Search Lekki, GRA, Yaba, Wuse 2, fitted kitchen..." autocomplete="off"></div>
+          <div class="search-field"><label for="top-state">State</label><select id="top-state" name="state">
+              <option value="">All States</option>
+            </select></div>
+          <div class="search-field"><label for="top-type">Type</label><select id="top-type" name="type">
+              <option value="">All Types</option>
+            </select></div>
+          <div class="search-field"><label for="top-beds">Bedrooms</label><select id="top-beds" name="beds">
+              <option value="">Any beds</option>
+              <option value="1">1 bed</option>
+              <option value="2">2 beds</option>
+              <option value="3">3 beds</option>
+              <option value="4+">4+ beds</option>
+            </select></div>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="rent-toolbar">
+          <div class="toolbar-left">
+            <button id="openFiltersBtn" class="btn btn-ghost filter-open-btn" type="button"
+              aria-controls="filterSidebar" aria-expanded="false">☰ Filters <span
+                id="activeFilterCount"></span></button>
+            <div><b id="resultCount">—</b> <span style="color:#77818A">properties found</span> <span id="resultSummary"
+                style="color:#77818A;font-size:13px"></span></div>
+          </div>
+          <div class="toolbar-controls">
+            <label>Sort by <select id="sortSelect" aria-label="Sort by">
+                <option value="featured">Featured</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="beds-desc">Most Bedrooms</option>
+                <option value="name">Name A–Z</option>
+              </select></label>
+            <div class="view-switch" role="group" aria-label="View"><button id="gridViewBtn" type="button"
+                aria-pressed="true">▦ Grid</button><button id="listViewBtn" type="button" aria-pressed="false">☰
+                List</button></div>
+            <button id="mapToggleBtn" class="btn btn-ghost" type="button" aria-pressed="false"
+              aria-controls="mapPlaceholder">🗺 Map</button>
+          </div>
+        </div>
+        <div id="activeChips" class="active-chips" aria-live="polite"></div>
+        <div id="mapPlaceholder" class="map-placeholder" hidden>
+          <span class="placeholder-badge">Placeholder — Not a live map</span>
+          <h3>Map view — placeholder</h3>
+          <p>Map view is not yet configured. This panel is <strong>not</strong> an interactive map and does not show
+            accurate geographical positions.</p>
+          <p>Sample listings carry neighbourhood-level coordinates only in the sample data. No precise address or pin is
+            claimed here. When a map provider is configured, this placeholder will be replaced with a real map and pins
+            will be drawn from the configured provider.</p>
+          <div class="map-box-fake" role="img" aria-label="Map placeholder, no interactive map">
+            <div>
+              <div style="font-size:32px">🗺</div>
+              <div>Map placeholder<br><span style="font-weight:400;font-size:13px">No map provider configured yet</span>
+              </div>
+            </div>
+          </div>
+          <p><button id="closeMapBtn" class="btn btn-ghost" type="button">Back to list</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:22px">
+      <div class="container rent-layout">
+        <aside id="filterSidebar" class="filters rent-filters" aria-label="Filters">
+          <div class="filters-head">
+            <h2>Filters</h2>
+            <div style="display:flex;gap:8px;align-items:center"><button id="clearFiltersTop" class="clear-link"
+                type="button">Clear all</button><button id="closeFiltersBtn" class="close-filters-btn" type="button"
+                aria-label="Close filters">×</button></div>
+          </div>
+          <form id="filtersForm">
+            <div class="filter-group"><label class="field-label" for="filterState">State</label><select
+                id="filterState">
+                <option value="">All States</option>
+              </select></div>
+            <div class="filter-group"><label class="field-label" for="filterLGA">LGA</label><select id="filterLGA">
+                <option value="">All LGAs</option>
+              </select>
+              <p style="font-size:12px;color:#77818A;margin:6px 0 0">LGA list updates when you choose a State.</p>
+            </div>
+            <div class="filter-group"><label class="field-label" for="filterNeighbourhood">Neighbourhood</label><input
+                id="filterNeighbourhood" type="text" placeholder="e.g. Lekki Phase 1, GRA, Gwarinpa"
+                list="neighbourhoodList" autocomplete="off"><datalist id="neighbourhoodList"></datalist></div>
+            <div class="filter-group"><label class="field-label" for="filterType">Property type</label><select
+                id="filterType">
+                <option value="">All Types</option>
+              </select></div>
+            <div class="filter-group">
+              <h4>Price (NGN)</h4>
+              <div class="range-row"><input id="filterMinPrice" type="number" min="0" step="1000" placeholder="Min ₦"
+                  aria-label="Minimum price"><span aria-hidden="true">—</span><input id="filterMaxPrice" type="number"
+                  min="0" step="1000" placeholder="Max ₦" aria-label="Maximum price"></div>
+              <div class="price-quick"><button class="chip" type="button" data-max-price="1000000">Under
+                  ₦1m</button><button class="chip" type="button" data-max-price="2500000">Under ₦2.5m</button><button
+                  class="chip" type="button" data-max-price="5000000">Under ₦5m</button><button class="chip"
+                  type="button" data-max-price="10000000">Under ₦10m</button></div>
+              <p id="priceError" style="display:none;font-size:12px;color:#8B1E1E;margin:8px 0 0">Min price cannot be
+                greater than max price.</p>
+            </div>
+            <div class="filter-group">
+              <h4>Bedrooms</h4>
+              <div class="filter-chips" id="filterBeds"><button class="chip" type="button"
+                  data-beds="">Any</button><button class="chip" type="button" data-beds="1">1</button><button
+                  class="chip" type="button" data-beds="2">2</button><button class="chip" type="button"
+                  data-beds="3">3</button><button class="chip" type="button" data-beds="4+">4+</button></div>
+            </div>
+            <div class="filter-group">
+              <h4>Bathrooms</h4>
+              <div class="filter-chips" id="filterBaths"><button class="chip" type="button"
+                  data-baths="">Any</button><button class="chip" type="button" data-baths="1">1</button><button
+                  class="chip" type="button" data-baths="2">2</button><button class="chip" type="button"
+                  data-baths="3">3</button><button class="chip" type="button" data-baths="4+">4+</button></div>
+            </div>
+            <div class="filter-group">
+              <h4>Furnishing</h4>
+              <div class="filter-chips" id="filterFurnishing"><button class="chip" type="button"
+                  data-furn="">Any</button><button class="chip" type="button"
+                  data-furn="Furnished">Furnished</button><button class="chip" type="button"
+                  data-furn="Semi-Furnished">Semi-Furnished</button><button class="chip" type="button"
+                  data-furn="Unfurnished">Unfurnished</button></div>
+            </div>
+            <div class="filter-group"><label class="field-label" for="filterCondition">Property condition</label><select
+                id="filterCondition">
+                <option value="">Any condition</option>
+                <option>Newly Built</option>
+                <option>Renovated</option>
+                <option>Well Maintained</option>
+              </select></div>
+            <div class="filter-group"><label class="field-label" for="filterElectricity">Electricity</label><select
+                id="filterElectricity">
+                <option value="">Any electricity</option>
+                <option value="24/7 Power">24/7 Power</option>
+                <option value="Solar">Solar</option>
+                <option value="Generator">Generator</option>
+                <option value="Inverter">Inverter</option>
+                <option value="PHCN">PHCN / Grid</option>
+              </select></div>
+            <div class="filter-group"><label class="field-label" for="filterWater">Water supply</label><select
+                id="filterWater">
+                <option value="">Any water</option>
+                <option value="Borehole">Borehole</option>
+                <option value="Treated Borehole">Treated Borehole</option>
+                <option value="Central Water">Central Water</option>
+                <option value="Tank">Tank</option>
+              </select></div>
+            <div class="filter-group"><label class="field-label" for="filterSecurity">Security</label><select
+                id="filterSecurity">
+                <option value="">Any security</option>
+                <option value="Gated">Gated</option>
+                <option value="24/7 Security">24/7 Security</option>
+                <option value="CCTV">CCTV</option>
+                <option value="Concierge">Concierge</option>
+              </select></div>
+            <div class="filter-group"><label class="field-label" for="filterParking">Parking</label><select
+                id="filterParking">
+                <option value="">Any parking</option>
+                <option value="Parking for 1">Parking for 1</option>
+                <option value="Parking for 2">Parking for 2</option>
+                <option value="Parking for 3">Parking for 3</option>
+                <option value="Parking for 4">Parking for 4</option>
+                <option value="Garage">Garage</option>
+                <option value="Visitor Parking">Visitor Parking</option>
+              </select></div>
+            <div class="filter-group">
+              <h4>Amenities</h4>
+              <div id="filterAmenities" class="amenities-grid" aria-label="Amenities"></div>
+              <p style="font-size:12px;color:#77818A;margin:8px 0 0">A property must have all checked amenities.</p>
+            </div>
+            <div class="filter-group"><label class="field-label" for="filterFrequency">Payment frequency /
+                category</label><select id="filterFrequency">
+                <option value="">All frequencies</option>
+                <option value="per year">Per year</option>
+                <option value="per month">Per month</option>
+                <option value="sale">For Sale</option>
+              </select></div>
+            <div class="filter-group"><label class="checkbox"><input type="checkbox" id="filterVerified"> Verified
+                listings only</label>
+              <p style="font-size:12px;color:#77818A;margin:6px 0 0">No synthetic sample listing is verified. This
+                filter is ready for verified records when a production data source is connected.</p>
+            </div>
+          </form>
+          <div class="filters-actions"><button class="btn btn-primary btn-block" id="applyFilters" type="button">Apply
+              Filters</button><button class="btn btn-ghost btn-block" id="clearFilters" type="button">Clear
+              All</button><button class="btn btn-accent btn-block" id="saveSearchBtn" type="button">♥ Save This
+              Search</button>
+            <p style="font-size:12px;color:#77818A;margin:2px 0 0">Saved searches are stored on this device. No alerts
+              are sent — no backend notification service exists.</p>
+          </div>
+        </aside>
+        <div id="filtersOverlay" class="filters-overlay"></div>
+        <div class="rent-results">
+          <div id="loadingState" class="loading" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <div>Loading properties…</div>
+          </div>
+          <div class="cards rent-grid" id="rentGrid" aria-live="polite"></div>
+          <div id="rentEmpty" class="rent-empty" hidden>
+            <h3>No sample listings match those filters</h3>
+            <p style="color:#77818A">Try widening your price range or removing a filter. You currently have <span
+                id="emptyFilterCount"></span> active filter(s).</p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><button
+                class="btn btn-primary" id="clearEmptyBtn" type="button">Clear all filters</button><a
+                class="btn btn-ghost" href="rent.html">Show all homes</a></div>
+          </div>
+          <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+          <p id="paginationInfo" class="pagination-info"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section recent-section">
+      <div class="container">
+        <div class="feature">
+          <h3>Recently viewed</h3>
+          <p class="tagline">Pick up where you left off.</p>
+          <div class="cards" id="recentGrid" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/rent.js"></script>
+</body>
+
+</html>

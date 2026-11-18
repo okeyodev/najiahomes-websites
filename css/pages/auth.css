@@ -1,0 +1,20 @@
+/* pages/auth.css — login / register only */
+.auth-note { font-size: 12px; color: #9FB0BA; }
+.auth-form h1 { font-size: 28px; }
+.auth-lead { color: var(--muted); margin: 0 0 20px; }
+.auth-lead a, .auth-legal a { color: var(--primary); font-weight: 700; }
+.password-control { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.password-control input { flex: 1 1 auto; width: 0; min-width: 0; }
+.password-control .btn { flex: 0 0 auto; align-self: center; }
+.auth-options { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 6px 0 16px; }
+.auth-options > a { font-size: 13px; font-weight: 700; }
+.auth-demo-notice { margin-top: 16px; }
+.auth-legal { color: var(--muted); font-size: 13px; margin-top: 12px; }
+.terms-checkbox { margin: 8px 0 14px; }
+.terms-checkbox a { font-weight: 700; }
+.registration-success h2 { font-size: 21px; margin: 0 0 8px; }
+.registration-success p { margin: 0 0 14px; }
+.auth-form [aria-invalid="true"] { border-color: var(--error) !important; }
+@media (max-width: 768px) {
+  .auth-options { align-items: flex-start; }
+}

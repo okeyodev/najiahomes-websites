@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Property Details — NaijaHomes</title>
+  <meta name="description" content="Review synthetic sample property details, photos and disclosed example charges.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sample Property Details — NaijaHomes">
+  <meta property="og:description"
+    content="Review a synthetic property record in the NaijaHomes marketplace demonstration.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <!-- Not-found state: shown only when id is missing or not found -->
+    <section class="section" id="notFound" hidden>
+      <div class="container">
+        <div class="not-found">
+          <h1>Property not found</h1>
+          <p id="notFoundText" style="color:#77818A">We could not find a property with that reference.</p>
+          <p style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a
+              class="btn btn-primary" href="rent.html">Back to listings</a><a class="btn btn-ghost" href="index.html">Go
+              home</a></p>
+          <div style="margin-top:20px;text-align:left">
+            <h3 style="margin:0 0 8px">Try a sample listing</h3>
+            <p style="font-size:13px;color:#77818A;margin:0 0 10px">All listings are sample data. Try:</p>
+            <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="chip"
+                href="property-details.html?id=PROP001">PROP001 — Lekki</a><a class="chip"
+                href="property-details.html?id=PROP010">PROP010 — Maitama</a><a class="chip"
+                href="property-details.html?id=PROP004">PROP004 — Ikeja (Sale)</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail main: hidden until property is found -->
+    <div id="detailMain" hidden>
+      <section class="section detail-hero">
+        <div class="container">
+          <nav class="breadcrumb" id="crumbs" aria-label="Breadcrumb"></nav>
+          <!-- <p class="sample-note"><strong>SAMPLE DATA:</strong> This is a demonstration listing only, not a real
+            property. Contact details, prices and verification are sample data. Prices are in NGN. Currency conversions
+            use demonstration rates only.</p> -->
+          <div class="detail-top" style="margin-top:14px">
+            <div style="min-width:0">
+              <div id="detailBadges" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+              <h1 id="detailTitle"></h1>
+              <p id="detailLocation" style="color:#77818A;margin:0"></p>
+              <p id="detailRef" style="color:#77818A;font-size:13px;margin:6px 0 0"></p>
+            </div>
+            <div class="detail-price">
+              <div class="label" id="priceLabel">RENT</div>
+              <div class="value" id="detailPrice"></div>
+              <div id="priceSub" style="font-size:13px;color:#77818A;margin-top:4px"></div>
+            </div>
+          </div>
+          <div class="detail-actions" id="detailActions">
+            <button class="btn btn-primary" id="saveBtnDetail" type="button">♡ Save</button>
+            <button class="btn btn-ghost" id="compareBtnDetail" type="button">⇄ Compare</button>
+            <button class="btn btn-ghost" id="shareBtn" type="button">↗ Share</button>
+            <button class="btn btn-ghost" id="reportBtn" type="button">⚑ Report listing</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:18px">
+        <div class="container detail-grid">
+          <div style="min-width:0">
+            <!-- Gallery -->
+            <div class="gallery-wrap" aria-label="Property photos">
+              <div class="gallery-main" id="galleryMain">
+                <img id="mainImg" src="" alt="">
+                <button class="gal-prev" id="galPrev" type="button" aria-label="Previous photo">‹</button>
+                <button class="gal-next" id="galNext" type="button" aria-label="Next photo">›</button>
+                <span class="gal-counter" id="galCounter"></span>
+                <button class="gal-view-all" id="viewAllBtn" type="button">View all photos</button>
+              </div>
+              <div class="gal-cats" id="galCats" role="group" aria-label="Photo categories"></div>
+              <p class="gal-cat-note" id="galCatNote"></p>
+              <div class="thumbs" id="thumbs"></div>
+              <p class="no-tour-note"><strong>No 360-degree tour or video walkthrough</strong> is available for this
+                listing. The gallery shows the sample photos provided in the dataset. Do not assume a tour exists unless
+                a real asset or supported viewer is added.</p>
+            </div>
+
+            <!-- Overview -->
+            <div class="detail-section">
+              <h2>Property overview</h2>
+              <div class="overview-grid" id="overviewGrid"></div>
+            </div>
+
+            <!-- Description -->
+            <div class="detail-section">
+              <h2>About this home</h2>
+              <p class="desc-text" id="desc"></p>
+            </div>
+
+            <!-- Features -->
+            <div class="detail-section">
+              <h2>Features and amenities</h2>
+              <div class="amen-grid" id="amenGrid"></div>
+            </div>
+
+            <!-- Utilities -->
+            <div class="detail-section">
+              <h2>Utilities and services</h2>
+              <div class="util-box" id="utilBox"></div>
+              <p style="font-size:13px;color:#77818A;margin-top:8px">Utilities are as stated in the sample listing.
+                Confirm power, water and internet arrangements with the agent before payment.</p>
+            </div>
+
+            <!-- Finance -->
+            <div class="detail-section">
+              <h2>Financial breakdown</h2>
+              <p style="font-size:13px;color:#77818A;margin:0 0 12px">Every charge below comes from the listing&rsquo;s
+                disclosed charges. No percentages are invented. No hidden charge is claimed beyond this breakdown.</p>
+              <div style="overflow-x:auto">
+                <table class="finance-table" id="financeTable">
+                  <thead>
+                    <tr>
+                      <th>Charge</th>
+                      <th>Note</th>
+                      <th>Refundable?</th>
+                      <th class="num">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="financeBody"></tbody>
+                </table>
+              </div>
+              <div class="finance-total"><span><span style="display:block;font-size:13px;opacity:.85">Total upfront
+                    cost</span><span style="font-size:13px;opacity:.85" id="financeTotalNote"></span></span><b
+                  id="financeTotal"></b></div>
+              <p style="font-size:13px;color:#77818A;margin-top:10px" id="financeRefundNote"></p>
+              <div class="calc-box" id="affordBox">
+                <h3 style="margin:0 0 8px">Rental affordability calculator</h3>
+                <p style="font-size:13px;color:#77818A;margin:0 0 12px" id="affordIntro"></p>
+                <label for="incomeInput">Your monthly income (NGN)</label><input id="incomeInput" type="number" min="0"
+                  step="1000" placeholder="e.g. 500000" inputmode="numeric">
+                <div id="affordResult"></div>
+                <p style="font-size:12px;color:#77818A;margin:10px 0 0">Guideline only: 30% of monthly income is a
+                  common affordability guide. It is not approval, not a landlord requirement, and not a payment offer.
+                </p>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="detail-section">
+              <h2>Location information</h2>
+              <div id="locationInfo"></div>
+              <div class="map-box" style="margin-top:12px"><iframe id="mapFrame" loading="lazy"
+                  title="Neighbourhood map"></iframe>
+                <div class="map-pin" id="mapPin"></div>
+              </div>
+              <p style="font-size:13px;color:#77818A;margin-top:8px">Map is centred on the neighbourhood for privacy,
+                using sample neighbourhood-level coordinates from the dataset. It does <strong>not</strong> show the
+                exact property position. Full address is shared after you book an inspection.</p>
+            </div>
+
+            <!-- Verification -->
+            <div class="detail-section">
+              <h2>Property verification</h2>
+              <div class="verify-card" id="verifyCard"></div>
+            </div>
+
+          </div>
+          <aside style="min-width:0">
+            <div class="detail-card sticky">
+              <div id="priceBox"></div>
+              <div class="detail-contact-actions"><a class="btn btn-primary btn-block" id="bookBtn" href="#">Request a
+                  Demo Inspection</a><a class="btn btn-accent btn-block" id="whatsappBtn" target="_blank"
+                  rel="noopener">💬 WhatsApp demo contact</a><a class="btn btn-ghost btn-block" id="callBtn" href="#">📞
+                  Call Agent</a><a class="btn btn-ghost btn-block" id="emailBtn" href="#">✉ Email Agent</a></div>
+              <div style="border-top:1px solid #E7E9E8;padding-top:16px">
+                <h4>Agent information</h4>
+                <div class="agent-card" id="agentBox"></div>
+                <p id="agentNote" style="font-size:13px;color:#77818A;margin:10px 0 0"></p>
+              </div>
+              <div style="border-top:1px solid #E7E9E8;margin-top:16px;padding-top:16px">
+                <h4>Next step</h4>
+                <p style="font-size:14px;color:#3A434B;margin:0">Submit a demonstration inspection request. No agent is
+                  notified and no appointment is confirmed. Never pay based on synthetic sample data.</p>
+              </div>
+            </div>
+            <div class="detail-card" style="margin-top:16px">
+              <h4>Sample listing information</h4>
+              <ul style="font-size:14px;color:#3A434B;padding-left:18px;margin:0">
+                <li>This record, its address, price, photos, agent and availability are synthetic.</li>
+                <li>No full address is shared or appointment confirmed by the demo.</li>
+                <li>Only charges explicitly listed in the sample breakdown are included.</li>
+                <li>Monthly equivalents are illustrative unless a real listing explicitly offers monthly payment.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0">
+        <div class="container">
+          <h2>Similar properties</h2>
+          <p class="similar-note" id="similarNote">Based on location, price range and property type.</p>
+          <div class="cards" id="similarGrid" style="margin-top:16px"></div>
+        </div>
+      </section>
+      <section class="section property-enquiry-section">
+        <div class="container">
+          <div class="property-enquiry-card">
+            <div>
+              <h2>Have a question about this property?</h2>
+              <p>Send a demonstration enquiry with the property reference included, or use the WhatsApp link above.</p>
+            </div>
+            <div id="propertyEnquiryMount"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full gallery view" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <h3 id="lbTitle">All photos</h3><button class="lb-close" id="lbClose" type="button"
+          aria-label="Close gallery">×</button>
+      </div>
+      <div class="lightbox-main"><img id="lbImg" src="" alt=""><button class="lb-prev" id="lbPrev" type="button"
+          aria-label="Previous photo">‹</button><button class="lb-next" id="lbNext" type="button"
+          aria-label="Next photo">›</button></div>
+      <div style="padding:10px 16px 0;font-size:13px;color:#77818A" id="lbCounter"></div>
+      <div class="lightbox-thumbs" id="lbThumbs"></div>
+      <p style="font-size:13px;color:#77818A;padding:0 16px 14px;margin:0">Use ← → arrow keys, Esc to close, or swipe on
+        mobile. No 360 tour or video is available.</p>
+    </div>
+  </div>
+
+  <!-- Share modal -->
+  <div class="mini-modal" id="shareModal" role="dialog" aria-modal="true" aria-label="Share property" hidden>
+    <div class="mini-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Share this property</h3><button class="lb-close" id="shareClose" type="button"
+          aria-label="Close">×</button>
+      </div><label for="shareLink">Property link</label><input id="shareLink" type="text" readonly>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary" id="copyLinkBtn"
+          type="button">Copy link</button><button class="btn btn-ghost" id="shareNativeBtn" type="button">Share via
+          device</button></div>
+      <p style="font-size:13px;color:#77818A;margin-top:10px" id="shareStatus"></p>
+    </div>
+  </div>
+
+  <!-- Report modal -->
+  <div class="mini-modal" id="reportModal" role="dialog" aria-modal="true" aria-label="Report listing" hidden>
+    <div class="mini-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Report this listing</h3><button class="lb-close" id="reportClose" type="button"
+          aria-label="Close">×</button>
+      </div>
+      <p style="font-size:14px;color:#3A434B">Tell us what is wrong. This is a demonstration form — no report is sent to
+        a backend in this sample site.</p>
+      <label for="reportReason">Reason</label><select id="reportReason">
+        <option>Incorrect price or charges</option>
+        <option>Incorrect photos or description</option>
+        <option>Suspected scam or fake listing</option>
+        <option>Property no longer available</option>
+        <option>Other</option>
+      </select>
+      <label for="reportDetail">Details (optional)</label><textarea id="reportDetail" rows="3"
+        placeholder="What should we check?"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><button
+          class="btn btn-ghost" id="reportCancel" type="button">Cancel</button><button class="btn btn-primary"
+          id="reportSubmit" type="button">Submit report</button></div>
+      <p style="font-size:13px;color:#77818A;margin-top:10px" id="reportStatus"></p>
+    </div>
+  </div>
+
+  <div class="toast"></div>
+  <script type="module" src="js/pages/property-details.js"></script>
+</body>
+
+</html>

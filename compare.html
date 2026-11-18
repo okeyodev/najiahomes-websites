@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare Properties — NaijaHomes</title>
+  <meta name="description"
+    content="Compare up to 4 Nigerian rentals side by side — price, size, amenities, disclosed charges and verification.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Compare</span></nav>
+        <h1 style="font-size:36px;margin-top:10px">Compare properties</h1>
+        <p class="lead">Compare up to 4 homes side-by-side — image, location, type, price, frequency, beds, baths, size,
+          furnishing, condition, electricity, water, security, parking, amenities, disclosed charges and verification.
+          Add homes from any listing card, property details page, or saved properties.</p>
+        <p class="sample-note"
+          style="margin-top:10px;background:#FFF3D6;border:1px solid #F3D98B;border-radius:10px;padding:10px 12px;font-size:13px;color:#6B5A2E">
+          <strong>SAMPLE DATA:</strong> All listings are demonstration listings. Comparison uses only disclosed charges
+          from each listing — no percentages are invented. Totals are sums of disclosed amounts.</p>
+        <div class="legend" style="margin-top:14px"><span><span class="swatch missing"></span>Not disclosed = listing
+            did not include this information</span><span><span class="swatch negative"></span>Not included / No =
+            listing explicitly says it is not available</span><span>Normal text = listing value</span></div>
+        <div class="compare-bar" style="margin-top:14px">
+          <div><b id="compareCountText">0 in compare</b>
+            <p style="font-size:13px;color:#77818A;margin:4px 0 0" id="compareHint">Add up to 4 properties. Duplicates
+              are prevented.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost" id="shareCompareBtn"
+              type="button">↗ Share comparison</button><button class="btn btn-ghost" id="clearCompareBtn"
+              type="button">Clear all</button><a class="btn btn-primary" href="rent.html">Add more properties</a></div>
+        </div>
+        <div id="sharedCompareBanner" hidden
+          style="background:#EAF0F3;border:1px solid var(--primary);border-radius:14px;padding:14px;margin-top:14px">
+          <h3 style="margin:0">Shared comparison</h3>
+          <p style="font-size:13px;color:#3A434B;margin:6px 0 0" id="sharedCompareText"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary"
+              id="saveSharedCompareBtn" type="button">Save this comparison to my list</button><button
+              class="btn btn-ghost" id="clearSharedCompareBtn" type="button">Use my saved comparison</button></div>
+        </div>
+        <div class="picker" style="margin-top:14px"><label style="display:block"><span
+              style="font-size:12px;font-weight:800;color:var(--primary)">Add a property to compare</span><select
+              id="comparePicker">
+              <option value="">Choose a property…</option>
+            </select></label><button class="btn btn-primary" id="addPickerBtn" type="button">Add to compare</button>
+        </div>
+        <p style="font-size:13px;color:#77818A;margin:8px 0 0">The picker lists properties not already in your
+          comparison, including your saved properties first.</p>
+        <div id="compareWrap" style="margin-top:16px"></div>
+        <div id="compareEmpty" class="empty" style="display:none">
+          <h3>No properties to compare yet</h3>
+          <p style="color:#77818A">Tap “Compare” on any property card — you can compare up to 4. Duplicates are not
+            added twice.</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><a
+              class="btn btn-primary" href="rent.html">Browse rentals</a><a class="btn btn-ghost" href="saved.html">Go
+              to Saved</a></div>
+        </div>
+        <div style="margin-top:16px"><a class="btn btn-ghost" href="rent.html">← Add more properties</a><a
+            class="btn btn-ghost" href="saved.html" style="margin-left:8px">← Saved properties</a></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/compare.js"></script>
+</body>
+
+</html>

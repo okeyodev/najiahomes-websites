@@ -1,0 +1,73 @@
+.account-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+.account-heading h1 { margin: 0; font-size: 34px; }
+.account-heading .lead { margin: 8px 0 0; }
+.account-guest-notice { margin-top: 18px; }
+.account-kpis { margin-top: 20px; }
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+  align-items: start;
+}
+.account-panel { min-width: 0; }
+.account-panel h2 { font-size: 19px; margin: 0 0 12px; }
+.account-profile-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px dashed var(--border);
+  padding: 10px 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.account-profile-row span { color: var(--muted); }
+.account-profile-row strong { text-align: right; }
+.account-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px dashed var(--border);
+  padding: 12px 0;
+  min-width: 0;
+}
+.account-list-row > img {
+  width: 72px;
+  height: 56px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.account-list-row > div { min-width: 0; }
+.account-list-row p { color: var(--muted); font-size: 13px; margin: 4px 0; overflow-wrap: anywhere; }
+.account-list-row a { font-size: 13px; font-weight: 700; }
+.account-inspection-row { display: block; }
+.account-inspection-row p { margin: 5px 0; }
+.account-demo-note { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
+.account-actions { align-self: stretch; }
+.account-action-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#logoutBtn[hidden] { display: none; }
+#preferencesFields {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+#preferencesFields:disabled { opacity: .65; }
+#preferencesFields .btn { width: 100%; }
+#preferencesError, #preferencesSuccess, #logoutError { margin-top: 12px; }
+.account-guest-notice a { font-weight: 700; }
+@media (max-width: 768px) {
+  .account-heading { align-items: flex-start; flex-direction: column; }
+  .account-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 390px) {
+  .account-heading h1 { font-size: 29px; }
+  .account-profile-row { gap: 8px; }
+}

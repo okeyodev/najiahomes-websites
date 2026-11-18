@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Saved Properties — NaijaHomes</title>
+  <meta name="description" content="Your saved Nigerian rentals, saved searches and comparison shortlist.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section saved-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Saved</span></nav>
+        <h1>Saved properties</h1>
+        <p class="lead">Your shortlist, saved on this device. Tap the heart again to remove a home. Saved searches are
+          stored on this device too — no alerts are sent, because no backend notification service exists.</p>
+        <!-- <p class="sample-note"
+          style="margin-top:10px;background:#FFF3D6;border:1px solid #F3D98B;border-radius:10px;padding:10px 12px;font-size:13px;color:#6B5A2E">
+          <strong>SAMPLE DATA:</strong> All listings are demonstration listings. Saved properties and saved searches use
+          localStorage on this device only. They are not synced to an account.</p> -->
+        <div id="sharedBanner" hidden
+          style="background:#EAF0F3;border:1px solid var(--primary);border-radius:14px;padding:14px;margin-top:16px">
+          <h3 style="margin:0">Shared saved list</h3>
+          <p style="font-size:13px;color:#3A434B;margin:6px 0 0" id="sharedText"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary"
+              id="saveSharedBtn" type="button">Save all to my list</button><a class="btn btn-ghost"
+              href="saved.html">View my saved list</a></div>
+        </div>
+        <div class="compare-bar" style="margin-top:16px">
+          <div><b id="savedCountText">0 saved</b><span style="color:#77818A"> • </span><span id="compareCountText">0 in
+              compare</span>
+            <p style="font-size:13px;color:#77818A;margin:4px 0 0">Compare up to 4 properties. Add from any property
+              card, listing, property details page, or from here.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="compareSavedBtn"
+              type="button">Compare saved (up to 4)</button><a class="btn btn-ghost" href="compare.html">Open
+              Compare</a><button class="btn btn-ghost" id="shareSavedListBtn" type="button">↗ Share saved
+              list</button><button class="btn btn-ghost" id="clearSaved" type="button">Clear all saved</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px">
+      <div class="container">
+        <h2>Your saved properties</h2>
+        <div class="cards" id="savedGrid" style="margin-top:14px"></div>
+        <div id="savedEmpty" class="empty" style="display:none">
+          <h3>No saved homes yet</h3>
+          <p style="color:#77818A">Tap ♡ on any listing to save it here. Saved properties stay on this device until you
+            remove them.</p><a class="btn btn-primary" href="rent.html">Find homes to save</a><a class="btn btn-ghost"
+            href="compare.html" style="margin-left:8px">Open Compare</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <h2>Saved searches</h2>
+        <p style="font-size:13px;color:#77818A;margin:4px 0 0">Each saved search preserves location, property type,
+          price range, bedrooms and selected filters. Rerun re-opens the listings page with those filters. No alerts are
+          sent.</p>
+        <div id="savedSearchesGrid"
+          style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px"></div>
+        <div id="savedSearchesEmpty" class="empty" style="display:none">
+          <h3>No saved searches yet</h3>
+          <p style="color:#77818A">On the listings page, set your filters then tap “♥ Save This Search”. It will appear
+            here.</p><a class="btn btn-primary" href="rent.html">Go to listings</a>
+        </div>
+        <div style="margin-top:14px"><button class="btn btn-ghost" id="clearSearchesBtn" type="button">Clear all saved
+            searches</button></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/saved.js"></script>
+</body>
+
+</html>

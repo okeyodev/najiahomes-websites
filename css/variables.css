@@ -1,0 +1,128 @@
+/* variables.css — NaijaHomes Design System tokens. Single source of truth.
+   Prompt 2: full token scale. Brand palette is unchanged from Prompt 1. */
+:root {
+  /* --- Brand: primary / secondary --- */
+  --primary: #142B3B;          /* Midnight Navy */
+  --primary-dark: #0F2230;
+  --primary-light: #1E3A4D;
+  --secondary: #203D50;        /* Deep Blue */
+  --secondary-light: #2E556E;
+
+  /* --- Backgrounds --- */
+  --bg: #F8F7F3;               /* Warm Ivory — page */
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EEF1F3;
+  --bg-muted: #F0EFEA;
+  --bg-dark: #142B3B;
+  --bg-dark-2: #203D50;
+  --white: #FFFFFF;
+
+  /* --- Text --- */
+  --text: #252B30;             /* Charcoal — body */
+  --text-heading: #142B3B;
+  --text-muted: #77818A;       /* Muted Grey */
+  --text-light: #CBD5DA;       /* on dark */
+  --text-faint: #9FB0BA;       /* on dark, faint */
+
+  /* --- Borders --- */
+  --border: #E7E9E8;
+  --border-strong: #D8DCD9;
+  --border-dark: rgba(255,255,255,.12);
+
+  /* --- Accent / status --- */
+  --accent: #C5A46D;           /* Muted Gold */
+  --accent2: #B9975A;
+  --accent-soft: #FFF3D6;
+  --success: #28745B;          /* Forest Green */
+  --success-bg: #EAF4EF;
+  --success-border: #CDE8D9;
+  --warning: #8A5A00;
+  --warning-bg: #FFF3D6;
+  --error: #8B1E1E;
+  --error-bg: #FDECEC;
+  --error-border: #F5C6C6;
+  --info-bg: #EEF1F3;
+
+  /* --- Typography: families --- */
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: Manrope, Inter, sans-serif;
+
+  /* --- Typography: sizes (rem scale, 16px base) --- */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 17px;
+  --fs-xl: 19px;
+  --fs-2xl: 22px;
+  --fs-3xl: 26px;
+  --fs-4xl: 32px;
+  --fs-5xl: 38px;
+  --fs-6xl: 44px;
+  --fs-hero: 56px;
+
+  /* --- Typography: weights --- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  /* --- Typography: line heights --- */
+  --lh-tight: 1.15;
+  --lh-base: 1.6;
+  --lh-relaxed: 1.75;
+
+  /* --- Spacing scale (4px base) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Radii --- */
+  --radius-xs: 8px;
+  --radius-sm: 11px;
+  --radius: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-sm: 0 4px 14px rgba(20,43,59,.08);
+  --shadow: 0 10px 30px rgba(20,43,59,.08);
+  --shadow-md: 0 12px 28px rgba(20,43,59,.10);
+  --shadow-lg: 0 18px 50px rgba(20,43,59,.14);
+  --shadow2: 0 18px 50px rgba(20,43,59,.14);
+  --shadow-modal: 0 24px 60px rgba(0,0,0,.22);
+
+  /* --- Containers --- */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container: 1280px;
+  --container-xl: 1440px;
+  --header-h: 72px;
+
+  /* --- Transitions (no excessive animation) --- */
+  --transition-fast: 150ms ease;
+  --transition: 200ms ease;
+  --transition-slow: 300ms ease;
+  --ease: ease;
+
+  /* --- Breakpoints (documented; media queries use literal values, CSS vars cannot be used there) --- */
+  --bp-xs: 360px;
+  --bp-sm: 390px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1440px;
+  --bp-2xl: 1920px;
+}

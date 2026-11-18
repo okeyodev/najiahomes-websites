@@ -1,0 +1,8 @@
+{
+  "name": "naijahomes-marketplace-demo",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Explore Locations — NaijaHomes</title>
+  <meta name="description" content="Explore synthetic Nigerian property records by state, LGA, city and neighbourhood.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Explore Nigerian Sample Property Locations — NaijaHomes">
+  <meta property="og:description"
+    content="Browse all Nigerian states and the FCT in this property marketplace demonstration.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section explore-hero">
+      <div class="container">
+        <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Explore</span></nav>
+        <h1>Explore locations</h1>
+        <!-- <p style="color:#77818A;max-width:760px;margin:0">Browse Nigeria by state, LGA, city and neighbourhood. Counts
+          and prices are from the sample listings on this site, not market averages.</p>
+        <p class="sample-note"><strong>SAMPLE DATA:</strong> 36 sample listings across 8 states with listings. The other
+          29 states / FCT areas show "No listings yet in sample data". No neighbourhood statistics are invented. Prices
+          are in NGN. Currency conversions use demonstration rates only.</p>
+ -->
+        <div class="explore-search" role="search">
+          <div><label for="exploreSearch">Search locations</label><input id="exploreSearch" type="search"
+              placeholder="Search state, LGA, city or neighbourhood — e.g. Lekki, Eti-Osa, Kano" autocomplete="off">
+          </div>
+          <div><label for="stateSelect">State</label><select id="stateSelect">
+              <option value="">All states (36 + FCT)</option>
+            </select></div>
+          <button class="btn btn-primary" id="exploreSearchBtn" type="button">Search</button>
+        </div>
+
+        <div class="cat-chips" id="catChips" role="group" aria-label="Location categories">
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">All locations</button>
+          <button class="chip" type="button" data-cat="with-listings" aria-pressed="false">States with listings</button>
+          <button class="chip" type="button" data-cat="without-listings" aria-pressed="false">States without listings
+            yet</button>
+          <button class="chip" type="button" data-cat="neighbourhoods" aria-pressed="false">Neighbourhoods with
+            listings</button>
+        </div>
+        <p class="result-meta" id="exploreMeta"></p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px">
+      <div class="container">
+        <div class="map-list-grid">
+          <!-- MAP PANEL -->
+          <div class="map-panel" aria-label="Map and markers">
+            <div class="map-panel-head">
+              <h2>Map — property markers</h2>
+              <p>Markers use real coordinates from the dataset. Select a marker to see its property preview. Selecting a
+                property card highlights its marker.</p>
+            </div>
+            <div class="map-placeholder" id="mapPlaceholder">
+              <h3>Interactive map not activated</h3>
+              <p>No interactive map provider is configured. This site shows a map placeholder, a Google Maps embed
+                preview, and a marker list below — not a fake interactive map.</p>
+              <ol id="mapSteps"></ol>
+              <p style="margin-top:8px">Config: <code>js/config/map.js</code> — <span id="mapConfigStatus">provider:
+                  null</span></p>
+            </div>
+            <div class="map-embed"><iframe id="mapEmbed" loading="lazy"
+                title="Map preview for selected location"></iframe></div>
+            <p class="map-embed-note" id="mapEmbedNote"></p>
+            <div style="padding:0 14px 8px">
+              <h3 style="font-size:15px;margin:0">Markers — <span id="markerCount"></span></h3>
+              <p style="font-size:13px;color:#77818A;margin:4px 0 0">Each marker is a sample listing with real
+                coordinates. Click a marker to preview it.</p>
+            </div>
+            <div class="pin-list" id="pinList" role="listbox" aria-label="Property markers"></div>
+            <div class="preview-box" id="markerPreview">
+              <h3>Select a marker</h3>
+              <p>Choose a marker above, or choose a property card on the right. The preview shows the matching property
+                and links to its details page.</p>
+            </div>
+          </div>
+
+          <!-- LIST PANEL -->
+          <div class="list-panel">
+            <h2 id="listTitle">States — 36 + FCT</h2>
+            <p style="font-size:13px;color:#77818A;margin:4px 0 0">Hierarchy: Country → State → LGA → City / Area →
+              Neighbourhood → Estate / Street. Estate / Street is "Not provided" because the sample data has no such
+              field.</p>
+            <div class="state-grid" id="stateGrid" style="margin-top:12px"></div>
+            <div id="stateEmpty" class="empty-box" hidden>
+              <h3>No states match</h3>
+              <p>Try a different search or clear the state filter.</p><button class="btn btn-ghost" id="clearExploreBtn"
+                type="button">Clear search</button>
+            </div>
+
+            <h2 style="margin-top:26px">Neighbourhoods with listings</h2>
+            <p style="font-size:13px;color:#77818A;margin:4px 0 0" id="neighNote"></p>
+            <div class="neigh-grid" id="neighGrid" style="margin-top:12px"></div>
+
+            <h2 style="margin-top:26px">Property previews — selected location</h2>
+            <p style="font-size:13px;color:#77818A;margin:4px 0 0" id="previewNote">Select a state or neighbourhood to
+              see its property previews. All previews link to property details.</p>
+            <div class="cards" id="propertyPreviews" style="margin-top:12px"></div>
+            <div id="previewEmpty" class="empty-box" hidden>
+              <h3>No property previews</h3>
+              <p>This location has no listings in the sample data. Try a state with listings.</p><a
+                class="btn btn-primary" href="rent.html">Browse all rentals</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/explore.js"></script>
+</body>
+
+</html>

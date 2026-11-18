@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NaijaHomes — Nigerian Property Marketplace Demo</title>
+  <meta name="description"
+    content="Explore synthetic Nigerian property listings across all 36 states and the Federal Capital Territory. Search, compare and save sample listings in this frontend demonstration.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NaijaHomes — Nigerian Property Marketplace Demo">
+  <meta property="og:description" content="Explore and compare synthetic property records across Nigeria in a frontend demonstration.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div><span class="eyebrow" style="color:#C5A46D">● Sample property listings • Nigeria</span>
+            <h1>Find a home<br>you'll <em>love</em> to<br>come back to.</h1>
+            <p>Explore sample apartments and houses across Nigerian locations. Compare the listing details and stated
+              charges, then save properties or request a demonstration inspection.</p>
+            <form class="search-card" id="heroSearch" action="rent.html" method="get">
+              <div class="search-field"><label for="hero-q">Location</label><input id="hero-q" name="q"
+                  placeholder="Lekki, Ikoyi, GRA, Yaba..."></div>
+              <div class="search-field"><label for="hero-state">State</label><select id="hero-state" name="state">
+                  <option value="">All States</option>
+                </select></div>
+              <div class="search-field"><label for="hero-beds">Bedrooms</label><select id="hero-beds" name="beds">
+                  <option value="">Any</option>
+                  <option value="1">1 Bed</option>
+                  <option value="2">2 Beds</option>
+                  <option value="3">3 Beds</option>
+                  <option value="4">4+ Beds</option>
+                </select></div>
+              <div class="search-field"><label for="hero-max">Max Price / Year</label><select id="hero-max"
+                  name="maxPrice">
+                  <option value="">Any price</option>
+                  <option value="1000000">₦1,000,000</option>
+                  <option value="2000000">₦2,000,000</option>
+                  <option value="4000000">₦4,000,000</option>
+                  <option value="7000000">₦7,000,000</option>
+                </select></div><button class="btn btn-primary" type="submit">Search</button>
+            </form>
+            <div class="hero-stats">
+              <div><b id="homeSampleCount">—</b><span>Sample listings</span></div>
+              <div><b id="homeStateCount">—</b><span>States and FCT</span></div>
+              <div><b id="homeRentalCount">—</b><span>Rental listings</span></div>
+              <div><b id="homeSaleCount">—</b><span>Sale listings</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="hero-img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
+                alt="Modern Nigerian home">
+              <div class="hero-float">
+                <div><b>Elegant 3-Bed Terrace</b><br><small>Lekki Phase 1, Lagos</small></div>
+                <div style="text-align:right"><b>₦6,500,000</b><br><small>per year</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+          <div><span class="eyebrow">Featured</span>
+            <h2 style="font-size:32px">Featured sample listings</h2>
+          </div>
+          <div class="pill-tabs" id="homeTabs"><button class="pill active" data-filter="all">All</button><button
+              class="pill" data-filter="Lagos">Lagos</button><button class="pill"
+              data-filter="Abuja">Abuja</button><button class="pill" data-filter="Edo">Benin City</button><button
+              class="pill" data-filter="Rivers">Port Harcourt</button></div>
+        </div>
+        <div class="cards" id="featuredGrid" style="margin-top:22px"></div>
+        <div style="text-align:center;margin-top:26px"><a class="btn btn-ghost" id="browseAllLink" href="rent.html">Browse all sample listings →</a></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container"><span class="eyebrow">Explore</span>
+        <h2 style="font-size:32px">Where do you want to live?</h2>
+        <p class="lead">Explore Nigerian locations and browse sample property records.</p>
+        <div class="loc-grid" id="homeLocations" style="margin-top:20px"></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="two-col">
+          <div class="feature"><span class="eyebrow">Rental Cost Calculator</span>
+            <h3>Know the full cost before you commit</h3>
+            <p class="tagline">Illustrative estimate only. Actual fees must come from a verified property record.</p>
+            <div class="grid-2">
+              <div class="field"><label for="calcRent">Annual Rent (₦)</label><input id="calcRent" type="number"
+                  value="2500000"></div>
+              <div class="field"><label for="calcService">Service Charge (₦ / year)</label><input id="calcService"
+                  type="number" value="150000"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="calcCaution">Caution Deposit (₦)</label><input id="calcCaution"
+                  type="number" value="200000"></div>
+              <div class="field"><label for="calcAgency">Agency %</label><select id="calcAgency">
+                  <option>10</option>
+                  <option>5</option>
+                </select></div>
+            </div><p class="supporting">Demo assumptions: the calculator applies the selected agency percentage and 5% legal fee; neither is a market rule.</p><button class="btn btn-primary btn-block" id="calcBtn">Calculate Example Move-In Cost</button>
+            <div id="calcResult" style="margin-top:14px"></div>
+          </div>
+          <div class="feature"><span class="eyebrow">Affordability Check</span>
+            <h3>What rent can you comfortably afford?</h3>
+            <p class="tagline">Rule of thumb: keep rent at or below 30% of monthly income.</p>
+            <div class="field"><label for="affordIncome">Monthly Income (₦)</label><input id="affordIncome"
+                type="number" value="800000" placeholder="e.g. 800000"></div><button class="btn btn-accent btn-block"
+              id="affordBtn">Check What I Can Afford</button>
+            <div id="affordResult" style="margin-top:14px"></div>
+            <div style="margin-top:16px;background:#F8F7F3;border-radius:12px;padding:14px"><b>How it works</b>
+              <p style="font-size:13px;color:#77818A;margin:6px 0 0">We show the max comfortable rent and which listings
+                fit. This is a guide, not financial advice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="why-banner two-col">
+          <div><span class="eyebrow">Why NaijaHomes</span>
+            <h2>Compare sample properties and listed costs.</h2>
+            <p>All records on this demonstration site are synthetic. Use the interface to explore listing details,
+              compare disclosed sample charges and see how a marketplace can work. No property or agent has been verified.</p>
+            <div class="hero-cta-row"><a class="btn btn-accent" href="rent.html">Start Searching</a><a
+                class="btn btn-outline" href="book-inspection.html">Book an Inspection</a></div>
+          </div>
+          <div><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80" alt="Interior"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+
+</html>

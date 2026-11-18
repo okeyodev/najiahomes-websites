@@ -1,0 +1,31 @@
+/* pages/saved-compare.css - Prompt 8: Saved + Compare + Saved searches only.
+   Tokens from variables.css. No overflow-x:hidden. min-width:0 everywhere. */
+.saved-hero h1 { font-size: 34px; margin: 10px 0 8px; overflow-wrap: break-word; }
+.compare-bar { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; min-width: 0; }
+.saved-search-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; min-width: 0; }
+.saved-search-card h3 { margin: 0; font-size: 16px; overflow-wrap: break-word; }
+.saved-search-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #3A434B; }
+.saved-search-card .meta { font-size: 12px; color: #77818A; margin-top: 6px; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #3A434B; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.legend .missing { background: #E7E9E8; }
+.legend .negative { background: #FFF3D6; border: 1px solid #F3D98B; }
+.compare-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 16px; min-width: 0; }
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 680px; }
+.compare-table th, .compare-table td { padding: 12px; vertical-align: top; text-align: left; border-bottom: 1px solid #EFEDE6; min-width: 0; }
+.compare-table thead th { background: #F8F7F3; }
+.compare-table th:first-child { width: 170px; font-size: 13px; color: var(--primary); background: #F8F7F3; }
+.compare-table td.missing { color: #77818A; font-style: italic; background: #FAFAF8; }
+.compare-table td.negative { background: #FFFBEB; }
+.compare-table img.compare-photo { width: 100%; max-width: 260px; height: 160px; object-fit: cover; border-radius: 12px; display: block; }
+.charges-lines { font-size: 13px; margin: 0; padding: 0; list-style: none; }
+.charges-lines li { margin: 2px 0; }
+.charges-total { font-weight: 800; margin-top: 6px; }
+.picker { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; min-width: 0; }
+.picker select { width: 100%; border: 1px solid var(--border); border-radius: 999px; padding: 11px 12px; font-weight: 600; min-width: 0; }
+.saved-extra { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+@media (max-width: 768px) {
+  .picker { grid-template-columns: minmax(0,1fr); }
+  .compare-table th:first-child { width: 130px; }
+  .compare-table img.compare-photo { height: 130px; }
+}

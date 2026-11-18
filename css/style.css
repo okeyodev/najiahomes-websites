@@ -1,0 +1,17 @@
+/* style.css — single entry point. HTML links only this file. Order matters: tokens, base, typography, layout, components, pages, utilities, responsive last. */
+@import "./variables.css";
+@import "./global.css";
+@import "./typography.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./pages/home.css";
+@import "./pages/details.css";
+@import "./pages/explore.css";
+@import "./pages/saved-compare.css";
+@import "./pages/auth.css";
+@import "./pages/account.css";
+@import "./pages/secondary.css";
+@import "./pages/rent.css";
+@import "./pages/communication.css";
+@import "./utilities.css";
+@import "./responsive.css";

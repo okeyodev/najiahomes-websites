@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book an Inspection — NaijaHomes</title>
+  <meta name="description" content="Request a demonstration property inspection booking.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Request a Demo Inspection — NaijaHomes">
+  <meta property="og:description" content="Submit a local demonstration inspection request. No agent is notified and no appointment is confirmed.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><a
+            href="rent.html">Rent</a><span>›</span><span>Book Inspection</span></nav>
+        <section id="bookingNotFound" class="not-found" hidden aria-live="polite">
+          <h1>Property not found</h1>
+          <p id="bookingNotFoundText">Choose a property before requesting an inspection.</p>
+          <a class="btn btn-primary" href="rent.html">Browse properties</a>
+        </section>
+        <div id="bookingContent" class="booking-layout">
+          <div>
+            <h1>Request an inspection</h1>
+            <p class="lead">Choose a preferred slot and method. This is a demonstration booking flow: your request is
+              stored only in this browser and is not sent to an agent.</p>
+            <div id="bookProp" class="booking-property"></div>
+            <form id="bookForm" novalidate>
+              <div id="formError" class="notice error" role="alert" tabindex="-1" hidden></div>
+              <div class="grid-2">
+                <div class="field"><label for="bookingName">Full name <span aria-hidden="true">*</span></label><input
+                    id="bookingName" name="name" autocomplete="name" required placeholder="Your full name"></div>
+                <div class="field"><label for="bookingEmail">Email address <span
+                      aria-hidden="true">*</span></label><input id="bookingEmail" name="email" type="email"
+                    autocomplete="email" required placeholder="you@example.com"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="bookingPhone">Phone number <span
+                      aria-hidden="true">*</span></label><input id="bookingPhone" name="phone" type="tel"
+                    autocomplete="tel" inputmode="tel" required placeholder="+234 800 000 0000"></div>
+                <div class="field"><label for="bookingDate">Preferred inspection date <span
+                      aria-hidden="true">*</span></label><input id="bookingDate" name="date" type="date" required></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="bookingTime">Preferred time <span
+                      aria-hidden="true">*</span></label><select id="bookingTime" name="time" required>
+                    <option value="">Choose a time</option>
+                    <option value="09:00">09:00 — Morning</option>
+                    <option value="11:00">11:00 — Late morning</option>
+                    <option value="13:00">13:00 — Afternoon</option>
+                    <option value="15:00">15:00 — Late afternoon</option>
+                    <option value="17:00">17:00 — Evening</option>
+                  </select></div>
+                <div class="field"><label for="bookingMethod">Inspection method <span
+                      aria-hidden="true">*</span></label><select id="bookingMethod" name="method" required>
+                    <option value="physical">Physical inspection</option>
+                  </select><small id="methodNote">Virtual inspection is shown only when supported by the listing.</small>
+                </div>
+              </div>
+              <div class="field"><label for="bookingMessage">Additional message <span
+                    class="optional-label">(optional)</span></label><textarea id="bookingMessage" name="message" rows="4"
+                  placeholder="Share any questions or accessibility needs."></textarea></div>
+              <p class="booking-demo-note">Demonstration only. Your request and reference are saved locally on this
+                device; no agent is notified and this is not a confirmed appointment.</p>
+              <button class="btn btn-primary btn-block" type="submit">Save demo booking request</button>
+              <p class="booking-return"><a id="bookingBackLink" href="rent.html">Return to property details</a></p>
+            </form>
+            <section id="bookConfirmation" class="notice success booking-confirmation" role="status" tabindex="-1" hidden>
+              <h2>Demo booking request saved</h2>
+              <p id="confirmationText"></p>
+              <p><strong>Booking reference:</strong> <span id="confirmationReference"></span></p>
+              <p>This request is stored on this device only. No agent has been contacted and no appointment is confirmed.</p>
+              <a id="confirmationBackLink" class="btn btn-primary" href="rent.html">Return to property details</a>
+            </section>
+          </div>
+          <aside>
+            <div class="detail-card">
+              <h3>What happens in this demo?</h3>
+              <p>This sample flow saves a request in your browser and displays a reference. A production service must
+                securely submit it to a booking backend before an agent can respond or confirm a slot.</p>
+              <h4>Inspection tips</h4>
+              <ul class="booking-tips">
+                <li>Check water pressure and power backup.</li>
+                <li>Ask to see relevant title documents.</li>
+                <li>Take photos of issues you notice.</li>
+              </ul>
+            </div>
+            <div class="detail-card booking-requests">
+              <h3>Your saved demo requests</h3>
+              <div id="myInspections" aria-live="polite"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/book-inspection.js"></script>
+</body>
+
+</html>

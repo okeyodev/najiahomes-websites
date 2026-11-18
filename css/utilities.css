@@ -1,0 +1,12 @@
+/* utilities.css — Prompt 2 small helpers. Use sparingly; prefer semantic classes. */
+.u-flex { display: flex; gap: var(--space-3); align-items: center; }
+.u-flex-between { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.u-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.u-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.u-mt-2 { margin-top: var(--space-2); } .u-mt-4 { margin-top: var(--space-4); } .u-mt-6 { margin-top: var(--space-6); }
+.u-mb-2 { margin-bottom: var(--space-2); } .u-mb-4 { margin-bottom: var(--space-4); } .u-mb-6 { margin-bottom: var(--space-6); }
+.u-text-muted { color: var(--text-muted); }
+.u-text-center { text-align: center; }
+.u-hidden-m { display: none; }
+@media (min-width: 769px) { .u-hidden-m { display: initial; } }
+@media (max-width: 768px) { .u-grid-2, .u-grid-3 { grid-template-columns: 1fr; } }

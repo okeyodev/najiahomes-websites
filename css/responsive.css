@@ -1,0 +1,392 @@
+/* responsive.css — must be last, overrides layout and components.
+   MOBILE FIX 360 / 390 / 768: tested points. No overflow-x:hidden. All fixes shrink/wrap/stack, nothing is hidden.
+   360 = smallest Android, 390 = iPhone 12-14, 768 = iPad portrait. */
+@media (max-width: 1920px) {
+  .container {
+    max-width: var(--container-xl, 1440px);
+  }
+}
+
+@media (max-width: 1440px) {
+  .container {
+    max-width: var(--container, 1280px);
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .cards,
+  .cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .loc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters {
+    position: static;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-card.sticky {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .search-card .btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 949px) {
+  .nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: grid;
+    place-items: center;
+  }
+
+  .header-actions .hide-m,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 10px;
+  }
+
+  .currency-select {
+    max-width: 88px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Header: sticky stays (site-header is sticky at all widths). Topbar hidden to keep header short and avoid overflow. */
+  .topbar {
+    display: none;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .hamburger {
+    display: grid;
+    place-items: center;
+  }
+
+  .header-inner {
+    gap: 10px;
+    height: 64px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  /* Hide desktop-only header buttons on mobile so header fits 360px. They live in the drawer. */
+  .header-actions .hide-m {
+    display: none;
+  }
+
+  .header-actions .btn {
+    display: none;
+  }
+
+  .currency-select {
+    max-width: 88px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+    gap: 8px;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .logo small {
+    font-size: 9px;
+    letter-spacing: .14em;
+  }
+
+  /* Hero + search */
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero-img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-stats {
+    gap: 14px;
+  }
+
+  .hero-float {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px;
+  }
+
+  .search-card {
+    margin: 18px 0 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section {
+    padding: 44px 0;
+  }
+
+  .cards,
+  .cards-2,
+  .cards-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .two-col,
+  .auth-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-2,
+  .grid-3,
+  .u-grid-2,
+  .u-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .loc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-form {
+    padding: 22px 18px;
+  }
+
+  .thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .card-actions .btn {
+    width: 100%;
+  }
+
+  .modal {
+    padding: 18px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .newsletter {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 390px) {
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* FOOTER FIX: left/right only, so footer-grid keeps its 48px top / 28px bottom */
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .loc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header-inner {
+    gap: 8px;
+    height: 60px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .logo small {
+    display: none;
+  }
+
+  .currency-select {
+    max-width: 78px;
+    padding: 7px 5px;
+  }
+
+  .hero-stats {
+    gap: 12px;
+  }
+
+  .hero-stats>div {
+    flex-basis: 90px;
+  }
+
+  .hero-float {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-float .btn {
+    width: 100%;
+  }
+
+  .newsletter {
+    flex-direction: column;
+  }
+
+  .newsletter button {
+    width: 100%;
+  }
+
+  .pagination a,
+  .pagination span,
+  .pagination button {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .amen-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .toast {
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* FOOTER FIX: left/right only */
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .header-inner {
+    gap: 6px;
+  }
+
+  .logo {
+    font-size: 17px;
+    gap: 6px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .currency-select {
+    max-width: 72px;
+    font-size: 11px;
+    padding: 7px 4px;
+  }
+
+  .hamburger {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .search-card {
+    padding: 6px;
+  }
+
+  .card-body {
+    padding: 14px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mobile-drawer {
+    width: min(320px, 90vw);
+    padding: 16px 16px 20px;
+  }
+}

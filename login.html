@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign In — NaijaHomes</title>
+  <meta name="description" content="Sign in to your NaijaHomes renter account.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="auth-wrap">
+          <div class="auth-visual">
+            <div><span class="eyebrow">Welcome back</span>
+              <h2 style="color:#fff;font-size:30px">Your next home is waiting.</h2>
+              <p style="color:#CBD5DA">Sign in to see saved homes, inspection requests and searches.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80" alt="Home interior">
+            <p class="auth-note">Mock sign-in only. This local demonstration is not secure authentication.</p>
+          </div>
+          <div class="auth-form">
+            <h1>Sign in</h1>
+            <p class="auth-lead">New here? <a href="register.html">Create an account →</a></p>
+            <form id="loginForm" novalidate>
+              <div id="loginError" class="notice error" role="alert" tabindex="-1" hidden></div>
+              <div class="field"><label for="loginIdentifier">Email or phone number <span
+                    aria-hidden="true">*</span></label><input id="loginIdentifier" name="identifier" type="text"
+                  autocomplete="username" required placeholder="you@example.com or +234 800 000 0000"></div>
+              <div class="field">
+                <label for="loginPassword">Password <span aria-hidden="true">*</span></label>
+                <div class="password-control"><input id="loginPassword" name="password" type="password"
+                    autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+                  <button type="button" class="btn btn-ghost btn-sm" data-toggle-password="loginPassword"
+                    aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+              </div>
+              <div class="auth-options">
+                <label class="checkbox"><input type="checkbox" name="remember"> Remember me on this device</label>
+                <a href="#forgot-password" id="forgotPassword">Forgot password?</a>
+              </div>
+              <div id="forgotFeedback" class="notice info" role="status" hidden></div>
+              <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+            </form>
+            <div class="notice info auth-demo-notice">
+              Demonstration sign-in accepts any valid email or phone number with a password of 8 or more characters.
+              The password is not saved. Only a demo profile is stored; this is not production authentication.
+            </div>
+            <p class="auth-legal">Production password recovery and account access require a secure backend. See the
+              <a href="about.html">Terms and Privacy Policy</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — NaijaHomes</title>
+  <meta name="description" content="Contact options and demonstration enquiry form for NaijaHomes.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact the NaijaHomes Demo">
+  <meta property="og:description" content="Try the local demonstration enquiry form or use the configured demo contact channel.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span
+            aria-current="page">Contact</span></nav>
+        <div class="contact-heading">
+          <span class="eyebrow">Contact and support</span>
+          <h1>How can we help?</h1>
+          <p class="lead">Choose a configured contact channel or save an enquiry in this browser. The form is a
+            demonstration and does not send messages to a support team.</p>
+        </div>
+        <div class="two-col contact-page-grid">
+          <div class="contact-information">
+            <section class="feature contact-info-card">
+              <h2>WhatsApp</h2>
+              <p><a id="contactWhatsApp" href="#" target="_blank" rel="noopener" hidden></a>
+                <span id="contactWhatsAppUnavailable">WhatsApp contact is not configured.</span></p>
+              <p class="contact-muted">This is a configured demonstration channel. Verify the number and business
+                ownership before using it in production.</p>
+            </section>
+            <section class="feature contact-info-card">
+              <h2>Email support</h2>
+              <p>Email address: <strong>Not supplied</strong></p>
+              <p class="contact-muted">Add a monitored support email before launching a live service.</p>
+            </section>
+            <section class="feature contact-info-card">
+              <h2>Office</h2>
+              <p>Public office address: <strong>Not supplied</strong></p>
+              <p class="contact-muted">No office location or in-person support hours have been configured.</p>
+            </section>
+            <section class="notice info contact-support-note">
+              <h2>Support information</h2>
+              <p>There is no connected support desk or response-time commitment in this demo. Enquiries submitted here
+                are saved only in your browser. For a property question, include its reference or use the enquiry form
+                on that property’s details page.</p>
+              <a href="rent.html">Browse listings</a>
+            </section>
+          </div>
+          <div id="contactFormMount" class="contact-form-card"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/contact.js"></script>
+</body>
+
+</html>

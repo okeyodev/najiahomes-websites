@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Renter Account — NaijaHomes</title>
+  <meta name="description" content="Manage your renter profile, saved homes, searches and inspection requests.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>›</span><span>Renter Account</span></nav>
+        <div class="account-heading">
+          <div>
+            <h1 id="welcomeTitle">Renter account</h1>
+            <p class="lead" id="welcomeSub">Manage your profile, saved homes and inspection requests.</p>
+          </div>
+          <span class="badge badge-gold">Demonstration account</span>
+        </div>
+        <div id="accountGuestNotice" class="notice info account-guest-notice" hidden>
+          You are browsing as a guest. <a href="login.html">Sign in</a> or <a href="register.html">create a demo profile</a>
+          to manage your renter preferences. Saved properties and requests remain available on this device.
+        </div>
+        <div class="kpi-grid account-kpis">
+          <div class="kpi"><b id="kpiSaved">0</b><span>Saved properties</span></div>
+          <div class="kpi"><b id="kpiCompare">0</b><span>In compare list</span></div>
+          <div class="kpi"><b id="kpiInsp">0</b><span>Inspection requests</span></div>
+          <div class="kpi"><b id="kpiSearch">0</b><span>Saved searches</span></div>
+        </div>
+
+        <div class="account-grid">
+          <section class="feature account-panel">
+            <h2>Profile information</h2>
+            <div id="accProfile"></div>
+          </section>
+          <section class="feature account-panel">
+            <h2>Account preferences</h2>
+            <form id="accountPreferencesForm" novalidate>
+              <fieldset id="preferencesFields">
+                <div class="field"><label for="accountCity">Preferred city</label><select id="accountCity" name="city">
+                    <option value="Lagos">Lagos</option>
+                    <option value="Abuja">Abuja</option>
+                    <option value="Benin City">Benin City</option>
+                    <option value="Port Harcourt">Port Harcourt</option>
+                    <option value="Ibadan">Ibadan</option>
+                    <option value="Enugu">Enugu</option>
+                  </select></div>
+                <div class="field"><label for="accountCurrency">Display currency</label><select id="accountCurrency"
+                    name="currency">
+                    <option value="NGN">Naira (NGN)</option>
+                    <option value="USD">US Dollar (USD)</option>
+                    <option value="GBP">British Pound (GBP)</option>
+                    <option value="EUR">Euro (EUR)</option>
+                  </select></div>
+                <button class="btn btn-primary" type="submit">Save preferences</button>
+              </fieldset>
+              <div id="preferencesError" class="notice error" role="alert" hidden></div>
+              <div id="preferencesSuccess" class="notice success" role="status" hidden></div>
+            </form>
+            <p class="account-demo-note">Preferences are saved in this browser. Currency conversions use demonstration rates.</p>
+          </section>
+          <section class="feature account-panel">
+            <h2>Saved properties</h2>
+            <div id="accSaved"></div>
+          </section>
+          <section class="feature account-panel">
+            <h2>Saved searches</h2>
+            <div id="accSearches"></div>
+          </section>
+          <section class="feature account-panel">
+            <h2>Inspection requests</h2>
+            <div id="accInsp"></div>
+          </section>
+          <section class="feature account-panel account-actions">
+            <h2>Account actions</h2>
+            <p class="account-demo-note">This frontend demo does not authenticate with a server or secure your account data.</p>
+            <div class="account-action-buttons">
+              <button class="btn btn-ghost" id="logoutBtn" type="button" hidden>Sign out</button>
+              <button class="btn btn-ghost" id="clearDataBtn" type="button">Clear saved demo activity</button>
+            </div>
+            <div id="logoutError" class="notice error" role="alert" hidden></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div class="toast"></div>
+  <script type="module" src="js/pages/account.js"></script>
+</body>
+
+</html>
